@@ -3,9 +3,11 @@
 product: your-product
 
 # 以下は必要になった Skill に合わせて有効にする。環境ごとに name、url、purpose を書く
+# url は Web の画面や API の接続先。デスクトップアプリや CLI のように URL のない環境では url を省き、purpose に何を動かすか（版の特定の仕方も）を書く
 # environments:
 #   - {name: old, url: http://localhost:4101, purpose: 旧版}
 #   - {name: new, url: http://localhost:4102, purpose: 新版}
+#   - {name: local, purpose: 作業者の PC にビルドした CLI。版はビルドしたコミットのハッシュ}
 
 # ロールごとに、ユーザー名とパスワードを入れた環境変数の名前を書く。値そのものは書かない
 # roles:
