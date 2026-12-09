@@ -14,6 +14,7 @@ import { createIssueFromRun } from './qa-issue.js';
 import { traceDirectory, traceRepository } from './qa-trace.js';
 import { readQaRepository } from './qa-trace-parse.js';
 import { traceHtmlPath, writeTraceHtml } from './qa-trace-html.js';
+import { readRiskTable, summarizeRepository, summaryDate } from './qa-summary.js';
 
 async function run(args: string[]) {
   const root = realpathSync(process.cwd());
@@ -51,6 +52,15 @@ async function run(args: string[]) {
     const ok = !report.findings.some(finding => finding.level === 'error');
     process.exitCode = ok ? 0 : 1;
     return {ok,...report};
+  }
+  if (command === 'qa' && action === 'trace' && !dryRun && words.length === 5 && words[3] === '--summary') {
+    // Reads only. The numbers of aidev-qa-report for the day; runs after the day are left out and named.
+    const date = summaryDate(words[4]);
+    const dir = traceDirectory(root,name);
+    const summary = summarizeRepository(readQaRepository(dir),date,readRiskTable(dir));
+    const ok = summary.findings.errors === 0;
+    process.exitCode = ok ? 0 : 1;
+    return {ok,...summary};
   }
   if (command === 'qa' && action === 'issue' && name === 'create' && words.length === 9) {
     const flags = new Map<string, string>();
@@ -100,7 +110,7 @@ async function run(args: string[]) {
       return {node:process.versions.node,platform:process.platform,registryCount:listSkills().length,...config};
     }
   }
-  throw new Error('使用法: aidev init NAME [--template core|react|unity|qa] | skill list | skill add NAME | skill update NAME | skill validate NAME | skill eval NAME [--observations FILE] | doctor | verify | check | spec check FILE | qa profile check FILE [--skill NAME] | qa compare-report MANIFEST OUT [--link] | qa issue create --profile FILE --run RUNDIR --tc TC-ID [--dry-run] | qa trace DIR [--html FILE] | workflow check TASK --review FILE | workflow run TASK --spec FILE | workflow status TASK。init/add/update/qa issue create は末尾に --dry-run を指定できます。qa trace の --html FILE は、QA リポジトリの外に書くことを勧めます。');
+  throw new Error('使用法: aidev init NAME [--template core|react|unity|qa] | skill list | skill add NAME | skill update NAME | skill validate NAME | skill eval NAME [--observations FILE] | doctor | verify | check | spec check FILE | qa profile check FILE [--skill NAME] | qa compare-report MANIFEST OUT [--link] | qa issue create --profile FILE --run RUNDIR --tc TC-ID [--dry-run] | qa trace DIR [--html FILE | --summary YYYY-MM-DD] | workflow check TASK --review FILE | workflow run TASK --spec FILE | workflow status TASK。init/add/update/qa issue create は末尾に --dry-run を指定できます。qa trace の --html FILE は、QA リポジトリの外に書くことを勧めます。');
 }
 try {
   console.log(JSON.stringify({ok:true,...await run(process.argv.slice(2))}));

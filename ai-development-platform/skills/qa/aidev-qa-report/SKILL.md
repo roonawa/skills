@@ -2,7 +2,7 @@
 name: aidev-qa-report
 description: QA リポジトリの状況を、日次のまとめ（reports/<YYYYMMDD>-daily.md）と品質レポート（reports/quality-<YYYYMMDD>.md）にまとめるときに使う。数字はすべて `aidev qa trace` の JSON から取り、推測で埋めない。日次のまとめには、その日の run ごとの件数、NG と Issue、実行不能とその理由、改修確認の結果を書く。品質レポートには、要点、AC の網羅、TC の機能名ごとの不具合の傾向、plan/strategy.md のリスクの表と今の結果を突き合わせた残るリスク、自動のケースの実行割合、手動確認の残りを書く。合否の判定は書かない（基準を決めるのは aidev-qa-strategy）。trace にエラーの指摘があれば、レポートの先頭にそれを書く。Gitea と C-HUB には何も書き込まず、C-HUB の滞留時間は「後の段階で検討」とする。個人情報と秘密情報は写さない。「今日のテストのまとめを作って」「日次報告を書いて」「品質レポートを作って」「リリース判断の材料をまとめて」「残るリスクを整理して」という相談で使う。ケースの実行は aidev-qa-test-run、起票は aidev-qa-bug-ticket、改修の確認は aidev-qa-fix-verify、テスト戦略そのものを作るのは aidev-qa-strategy を使う。
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 # 日次のまとめと品質レポート
 
@@ -31,7 +31,7 @@ QA リポジトリには、AC（`plan/acceptance.md`）、ケース（`cases/*.m
 
 - 案件プロファイル `knowledge/<product>/profile.md`。`product` を使う。最初に読み、`aidev qa profile check knowledge/<product>/profile.md --skill aidev-qa-report` で検査する。終了コードが 1 なら、エラーの内容を作業者に伝えて直してもらう
 - `aidev qa trace` の JSON（下の「数字の取り方」）
-- `plan/strategy.md` のリスク分析の表（機能、影響度、起こりやすさ、スコア、帯、対応方針、関連する要件 ID）と、開始と終了の基準。品質レポートで使う
+- `plan/strategy.md` のリスク分析の表（機能、影響度、起こりやすさ、スコア、帯、対応方針、関連する要件 ID、AC-ID）と、開始と終了の基準。品質レポートで使う。表に AC-ID の列がなく、残るリスクの多くが「AC に結びつかないリスク」になるなら、aidev-qa-strategy で列を足すよう作業者に伝える
 - `plan/acceptance.md`。AC の本文と出どころを、リスクの行と AC を結びつけるのに使う
 - `cases/*.md` の TC の名前と、`runs/*/result.md` の実行不能の理由。理由は、JSON で 実行不能 になっている TC-ID についてだけ、その行の run の result.md から読む（読み方は `references/report-format.md` の「JSON にない文言」）。文言だけを使い、数は数えない
 - 対象の日付。言われなければ作業者のローカルの今日とし、報告に書く
@@ -46,11 +46,27 @@ QA リポジトリには、AC（`plan/acceptance.md`）、ケース（`cases/*.m
 
 ## 数字の取り方
 
-QA リポジトリの直下で次を実行し、標準出力の JSON を使う。
+QA リポジトリの直下で次を実行し、標準出力の JSON を使う。日付は報告の対象の日付である。
 
 ```bash
-aidev qa trace .
+aidev qa trace . --summary 2026-11-19
 ```
+
+`--summary` は、`references/report-format.md` の「数字の定義」どおりに数えた結果を返す。報告の数字は、この JSON の値をそのまま写す。手で数え直したり、自分でスクリプトを書いて数えたりしない。数え方を一か所にしておくと、報告ごとに数え方が揺れない。対象の日付より後の run は、すべての数から除かれ、`laterRuns` に名前だけが出る。主な値は次のとおり。
+
+| 報告の項目 | `--summary` の値 |
+|---|---|
+| trace の指摘 | `findings`（`errors`、`warnings`、コードごとの `byCode`、エラーの内容の `errorList`） |
+| 対象の件数 | `totals` |
+| AC の網羅 | `acCoverage`（TC のない AC と結果のない AC は ID の一覧） |
+| 最新の結果 | `latest`。自動の実行割合と手動のケースは `automation`、手動確認の残りは `manualRemaining`、優先度ごとは `byPriority` |
+| case-not-run と未実行の差 | `caseNotRunGap`（0 でなければ、AC が分からない TC の分である） |
+| その日の run、NG と Issue、実行不能 | `day`（`runs` の版は括弧より前だけ。`ngRows` の `current` が今の結果、`issues` に状態が付く） |
+| Issue の状態 | `issues` |
+| TC の機能名ごとの不具合の傾向 | `byFeature`（NG の多い順） |
+| 残るリスク | `risks`。`remaining` は帯の重い順で、`linkedBy` が `ac-column` の行は「AC 列から対応」と書く。`clear` が「残るものがない」、`unlinked` が「AC に結びつかないリスク」。`source` が false なら plan/strategy.md がない |
+
+`--summary` の JSON にないのは、TC の名前、AC の本文、実行不能の理由、戦略の終了条件の文言だけである。これらは下の「書かないもの」と `references/report-format.md` の「JSON にない文言」のとおりに読む。HTML の件数との検算や、個別の行を確かめたいときは、`--summary` を付けない `aidev qa trace .` の JSON も使える。
 
 trace はコミットではなく作業ツリーを読む。そのため、`git rev-parse --short HEAD` の短いハッシュと、`git status --porcelain` で未コミットの変更があるかを、報告の「数字の出どころ」に書く。どちらも報告を書く前の状態で確かめる。報告のファイル自体は数字を取ったあとに書くので、未コミットの変更には数えない。QA リポジトリが git 管理でなければ、「git なし（コミットと未コミットの変更は確かめられない）」と書く。
 
@@ -122,7 +138,7 @@ Gitea と C-HUB には必ず何も書き込まない。報告を Issue やタス
 ## 完了条件
 
 - `aidev qa profile check` がプロファイルに対して成功した
-- `aidev qa trace .` の JSON から、`references/report-format.md` の定義どおりに数え、報告の数字がすべて JSON と一致する。数字の出どころに QA リポジトリのコミットと未コミットの変更の有無を書いた
+- `aidev qa trace . --summary <対象の日付>` の JSON の値を写し、報告の数字がすべてその JSON と一致する。数字の出どころに QA リポジトリのコミットと未コミットの変更の有無を書いた
 - trace にエラーの指摘があれば、報告の先頭にその件数と内容を書いた
 - 日次のまとめと品質レポートを、`reports/` の決まった名前で、形式どおりに書いた。既存のファイルは作業者に確かめずに上書きしていない
 - 残るリスクを `plan/strategy.md` の帯のまま突き合わせた。AC に結びつかない行はそう分けた。リスクの表がなければ、そう書いた

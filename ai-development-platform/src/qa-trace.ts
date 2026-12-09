@@ -32,8 +32,8 @@ export interface TraceReport {
    */
   coverage: {
     ac: string; cases: string[];
-    latest: { tc: string; result: string; run: string; issues: number[]; execution?: Execution }[];
-    notRun: { tc: string; execution?: Execution }[];
+    latest: { tc: string; result: string; run: string; issues: number[]; priority?: string; execution?: Execution }[];
+    notRun: { tc: string; priority?: string; execution?: Execution }[];
   }[];
   issues: { number: number; tcs: string[]; status: IssueStatus; fixRun?: string }[];
   findings: TraceFinding[];
