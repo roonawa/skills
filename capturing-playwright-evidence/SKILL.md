@@ -1,7 +1,11 @@
 ---
 name: capturing-playwright-evidence
-description: Playwright回帰テストスキル（campus-playwright等）が生成したテストコードを実行し、その結果（スクリーンショット・トレース等）をエビデンスとして収集・整理し、C-HUB等のタスク管理システムに依存せずローカルにそのまま保存・受け渡ししたいときに使う。
+description: 【旧版。移行先は aidev-qa-characterization】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-characterization を使う。もとの用途：Playwright回帰テストスキル（campus-playwright等）が生成したテストコードを実行し、その結果（スクリーンショット・トレース等）をエビデンスとして収集・整理し、C-HUB等のタスク管理システムに依存せずローカルにそのまま保存・受け渡ししたいときに使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-characterization`を使ってください。`aidev-qa-characterization` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-characterization` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # capturing-playwright-evidence
 

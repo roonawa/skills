@@ -29,15 +29,23 @@
 | automating-wpf-with-flaui | aidev-qa-desktop-gui | FlaUI の書き方は `references/flaui.md`、ダイアログは `references/dialogs.md` |
 | orchestrating-capi-screen-verification | aidev-qa-screen-verification | 段階2 |
 | cause-repro | aidev-qa-cause-repro | 段階3。原因の調査と再現手順は `reports/cause-<Issue番号 または TC-ID>.md` に書く |
-| test-verify | aidev-qa-fix-verify | 段階3。結果は新しい `runs/<YYYYMMDD>-<run-id>/result.md` に書く。旧版の HTML レポートは作らない |
-| uat-verify | aidev-qa-fix-verify | 同上 |
+| test-verify（消した） | aidev-qa-fix-verify | 段階3。結果は新しい `runs/<YYYYMMDD>-<run-id>/result.md` に書く。旧版の HTML レポートは作らない |
+| uat-verify（消した） | aidev-qa-fix-verify | 同上 |
 | （旧 Skill に相当なし） | aidev-qa-report | 段階4。日次のまとめは `reports/<YYYYMMDD>-daily.md`、品質レポートは `reports/quality-<YYYYMMDD>.md` に書く。数字は `aidev qa trace` の JSON から取る。旧版の各 Skill の HTML レポートの代わりに、表で見たいときは `aidev qa trace --html` で QA リポジトリの外に作る |
 
-cause-repro、test-verify、uat-verify も、新しい Skill への移行が済んだ案件から、利用者が消すかどうかを決めます。このメモの対象には含めていません。
+cause-repro も、新しい Skill への移行が済んだ案件から、利用者が消すかどうかを決めます。このメモの対象には含めていません。
+
+## 旧 Skill の今の扱い（2026-12-10）
+
+利用者の判断で、次のように片付けました。
+
+- test-verify と uat-verify は消しました。セッションの記録で一度も呼ばれていなかったためです。Git の履歴から戻せます。
+- 表のうち、cs-webview-regression-test、cs-native-regression-test、automating-wpf-with-flaui を除く12個は残しています。どれも 2026-09〜12 にまだ呼ばれていて、C-HUB の作業者（chub-claude-worker）も名前で呼ぶためです。12個の SKILL.md の冒頭には移行先の案内を足し、description の頭に「旧版。旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う」と書いて、新しい Skill と発動が重ならないようにしました。
+- cs-webview-regression-test、cs-native-regression-test、automating-wpf-with-flaui は、CS アプリの回帰テストで今も使っているため、手を付けていません。
 
 ## 旧 Skill を消すかどうかは利用者が決める
 
-旧 Skill は、各案件の移行が済んだ時点で、利用者がその案件について消すか残すかを決めます（設計書 5.7）。基盤の側で消したり、無効にしたりはしません。
+旧 Skill は、各案件の移行が済んだ時点で、利用者がその案件について消すか残すかを決めます（設計書 5.7）。基盤の側で勝手に消したり、無効にしたりはしません。上の片付けも、利用者が決めたものです。
 
 - 新しい Skill は `aidev skill add` で、QA リポジトリのプロジェクト直下に入ります。旧 Skill は利用者全体の `~/.claude/skills` に残るため、移行期間中は発動条件が重なります。
 - 重なっている間は、どちらが動いたかを作業の記録に残してください。同じ作業を両方で流す必要はありません。

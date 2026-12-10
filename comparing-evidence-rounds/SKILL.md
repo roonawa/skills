@@ -1,7 +1,11 @@
 ---
 name: comparing-evidence-rounds
-description: campus-playwright／capturing-playwright-evidence／cs-webview-regression-test／cs-native-regression-test等で取得したエビデンス（スクリーンショット・テスト結果）が、新旧環境（ST/PT、old-ST/new-PT等）ごと、または同じ環境の設定段階の前後（ベースラインと比較先の段階）ごとに揃っており、それらを画面・テストケース単位に整理し、横並びで比較できる顧客提出用の自己完結HTMLレポートを作りたいときに使う。
+description: 【旧版。移行先は aidev-qa-regression-compare】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-regression-compare を使う。もとの用途：campus-playwright／capturing-playwright-evidence／cs-webview-regression-test／cs-native-regression-test等で取得したエビデンス（スクリーンショット・テスト結果）が、新旧環境（ST/PT、old-ST/new-PT等）ごと、または同じ環境の設定段階の前後（ベースラインと比較先の段階）ごとに揃っており、それらを画面・テストケース単位に整理し、横並びで比較できる顧客提出用の自己完結HTMLレポートを作りたいときに使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-regression-compare`を使ってください。`aidev-qa-regression-compare` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-regression-compare` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # comparing-evidence-rounds
 
@@ -25,7 +29,7 @@ description: campus-playwright／capturing-playwright-evidence／cs-webview-regr
 - エビデンス自体の撮影・収集 → `capturing-playwright-evidence`（本スキルはその後工程。まず環境ごとのフォルダを作ってから使う）
 - テストコード自体の生成 → `campus-playwright`
 - 現行実装／新実装（campus専用API移行）の**一致判定ロジックそのもの**（「一致／意図した差分／要確認」をゼロから判定する作業） → `capi-regression-test`。本スキルは新旧環境を並べて見せることはできるが、判定自体（あるケースをOK扱いにするかNG扱いにするか）は`capi-regression-test`の成果物（`COMPLETENESS_GATE.md`・`REGRESSION_DIFF_JUDGEMENT.md`等）や利用者の指示を情報源とし、本スキル独自の判定基準を新たに作らない（ステップ2参照）
-- 単発の修正検証を1回だけ社内向けにArtifactとして出すもの → `test-verify` / `uat-verify`（あちらは1修正=1回のレポート。本スキルは同じテストケースを複数列並べて比較する）
+- 単発の修正検証を1回だけ社内向けにArtifactとして出すもの → `aidev-qa-fix-verify`（旧 test-verify / uat-verify）（あちらは1修正=1回のレポート。本スキルは同じテストケースを複数列並べて比較する）
 
 **REQUIRED SUB-SKILL: capturing-playwright-evidence** — 各環境のスクリーンショット・テスト結果を撮影・収集する部分は、このスキルに委譲する。本スキルは収集済みのフォルダを入力として受け取るところから始まる。
 

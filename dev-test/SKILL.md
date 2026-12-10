@@ -1,6 +1,10 @@
 ---
-description: 仕様書・設計書が一切存在せず、実装ソースコードだけを手がかりにテスト仕様書を作成するしかない受託開発案件を支援する。実装の動作を無批判に正解とせず、実装が間違っている可能性を常に疑って意地悪なテストケースを作る
+description: 【旧版。移行先は aidev-qa-test-design】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-test-design を使う。もとの用途：仕様書・設計書が一切存在せず、実装ソースコードだけを手がかりにテスト仕様書を作成するしかない受託開発案件を支援する。実装の動作を無批判に正解とせず、実装が間違っている可能性を常に疑って意地悪なテストケースを作る
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-test-design`（コードだけが手がかりの場合は references/code-only.md）を使ってください。`aidev-qa-test-design` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-test-design` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 ## 目的
 

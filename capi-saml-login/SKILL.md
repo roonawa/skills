@@ -1,7 +1,11 @@
 ---
 name: capi-saml-login
-description: 信州大学キャンパス情報システムのリニューアルで、PT環境（SAML IdPとしてOneLoginを使用）において学生・大学院生・教員・職員ロールの認可テストや画面の回帰テストを行うため、SAMLログインフローを経て認証済みセッション（Cookie／storageState）を取得したいときに使う。
+description: 【旧版。移行先は aidev-qa-login-session】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-login-session を使う。もとの用途：信州大学キャンパス情報システムのリニューアルで、PT環境（SAML IdPとしてOneLoginを使用）において学生・大学院生・教員・職員ロールの認可テストや画面の回帰テストを行うため、SAMLログインフローを経て認証済みセッション（Cookie／storageState）を取得したいときに使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-login-session`を使ってください。`aidev-qa-login-session` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-login-session` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # capi-saml-login
 

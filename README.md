@@ -1,11 +1,15 @@
+QA の作業（テスト戦略、テスト設計、実行、回帰、認可、不具合の原因、修正の確認）は、ai-development-platform の aidev-qa-* の Skill に移りました。旧版の QA の Skill は、既存の案件の続きのために残しています。対応は ai-development-platform/docs/qa-migration-notes/README.md にあります。修正の確認の旧版（test-verify、uat-verify）は、一度も呼ばれていなかったため消しました。移行先は aidev-qa-fix-verify です。
+
 ・auto-inventory
 メモリ（~/.claude/projects/<project>/memory/）の棚卸
 
 ・cause-repro
 UAT不具合管理表のような自然言語で書かれた不具合の症状から実機での再現手順を明示する
+（旧版。新しい案件では ai-development-platform の aidev-qa-cause-repro を使う）
 
 ・dev-test
 ドキュメントがない根性案件で、ソースコードを基にテストケースを作らせる。自動化はやらない
+（旧版。新しい案件では ai-development-platform の aidev-qa-test-design を使う）
 
 ・retro-html
 どんなに洗練されたHTMLであろうと、問答無用にダサくしてしまう。おそろしい。
@@ -24,18 +28,15 @@ skill.mdを生成するskill
 
 ・spec-test
 詳細設計書を基にテスト仕様書を作らせる
+（旧版。新しい案件では ai-development-platform の aidev-qa-test-design を使う）
 
 ・text-execute
 不具合報告と修正内容の両方を基に、修正の是非を自動化テストで検証する。
+（旧版。新しい案件では ai-development-platform の aidev-qa-test-run を使う）
 
 ・test-strategy
 要件定義書、詳細設計書を基にテスト戦略を作成する
-
-・test-verify
-不具合報告＋「修正内容」の文章を渡すと、実装コミットを特定してコードを裏取りし、回帰テストを実行（無ければ新規作成）、修正前に一時的に戻して実際に失敗することまで確認したうえで、結果をHTMLレポート（Artifact）にまとめる。
-
-・uat-verify
-不具合報告(UAT)と修正内容の両方を基に、修正の是非を自動化テストで検証する。また、おまけで実機での再現手順も追記する。
+（旧版。新しい案件では ai-development-platform の aidev-qa-strategy を使う）
 
 ・wordpress-qa
 Wordpress案件限定で、以下の流れを一気通貫に策定させる

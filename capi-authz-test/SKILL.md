@@ -1,7 +1,11 @@
 ---
 name: capi-authz-test
-description: 信州大学キャンパス情報システムのリニューアルで、campus-apiのある操作（query/mutation）の実装（capi-changes相当）が完了し、その操作についてロール別の可否・行レベルの所有者検証（担当内/担当外の区別、PK乗っ取り防止等）が正しく機能しているかを検証したいときに使う。
+description: 【旧版。移行先は aidev-qa-authz-test】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-authz-test を使う。もとの用途：信州大学キャンパス情報システムのリニューアルで、campus-apiのある操作（query/mutation）の実装（capi-changes相当）が完了し、その操作についてロール別の可否・行レベルの所有者検証（担当内/担当外の区別、PK乗っ取り防止等）が正しく機能しているかを検証したいときに使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-authz-test`を使ってください。`aidev-qa-authz-test` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-authz-test` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # capi-authz-test
 
