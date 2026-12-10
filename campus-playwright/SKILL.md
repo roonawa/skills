@@ -1,7 +1,11 @@
 ---
 name: campus-playwright
-description: 信州大学キャンパス情報システムのリニューアルで、ある画面をcampus専用APIへ移行する実装（capi-changes相当）に着手する前に、その画面の現行ソースコード（Vue.js＋既存GraphQL呼び出し）の正常系の挙動を、画面表示・内部データ（APIレスポンス）・帳票出力（PDF/CSV）を含め、人が実機を操作して確認する作業の代替となるPlaywrightの特性テストとして記録しておきたいときに使う。
+description: 【旧版。移行先は aidev-qa-characterization】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-characterization を使う。もとの用途：信州大学キャンパス情報システムのリニューアルで、ある画面をcampus専用APIへ移行する実装（capi-changes相当）に着手する前に、その画面の現行ソースコード（Vue.js＋既存GraphQL呼び出し）の正常系の挙動を、画面表示・内部データ（APIレスポンス）・帳票出力（PDF/CSV）を含め、人が実機を操作して確認する作業の代替となるPlaywrightの特性テストとして記録しておきたいときに使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-characterization`を使ってください。`aidev-qa-characterization` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-characterization` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # campus-playwright
 

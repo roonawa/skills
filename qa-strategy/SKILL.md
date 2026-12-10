@@ -1,16 +1,21 @@
 ---
 name: qa-strategy
 description: >-
+  【旧版。移行先は aidev-qa-strategy】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-strategy を使う。もとの用途：
   要件定義書・設計書（改修案件なら既存コードも）をもとに、リスクベースでテスト戦略書（Md）を作成するときに使う。
   「テスト戦略」「QA戦略」「テストの優先順位が決まらない」「単体/結合/E2Eでどこまで担保すべきか分からない」
   「リリース判断の根拠がない」「関係者間でテスト方針が合意されていない」「テストピラミッドの形がいびつ」
   「品質ゲートの合否基準が無い」「エントリー/エグジット基準を決めたい」といった相談で起動する。
   単一スプリント/リリースのテストケース作成はspec-test、詳細設計書の作成はspec-detailを使う。
-version: "1.0"
+version: "1.1"
 metadata:
   category: strategy
   language: ja
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-strategy`を使ってください。`aidev-qa-strategy` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-strategy` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # qa-strategy — テスト戦略書 作成支援
 
@@ -302,7 +307,7 @@ grep -niE '改訂履歴|担当者'  "$DOC"
 - **spec-test** — 戦略書FIX後、単一スプリント/リリース単位のテスト仕様書へ落とし込む次工程
 - **dev-test** — 要件定義書が無く実装コードのみが手がかりの案件では、こちらを使う
 - **cause-repro** — 個別不具合の原因調査・再現手順作成
-- **test-execute** / **test-verify** / **uat-verify** — 戦略書で定めたテストの実行・検証段階
+- **test-execute** / **aidev-qa-fix-verify**（旧 test-verify / uat-verify） — 戦略書で定めたテストの実行・検証段階
 - **xUnit** — 単体テストレベルの方針を実コードに落とし込む段階
 
 ## Reference Files

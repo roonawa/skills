@@ -1,7 +1,11 @@
 ---
 name: spec-test
-description: カスタムソリューション部の受託開発において、詳細設計書／基本設計書とテスト戦略（qa-strategy出力）を上流にテスト仕様書（Md）を作成するときに使う。設計書が一切無くコードのみが手がかりの場合はdev-testを、テスト戦略書自体を作る場合はqa-strategyを使う。
+description: 【旧版。移行先は aidev-qa-test-design】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-test-design を使う。もとの用途：カスタムソリューション部の受託開発において、詳細設計書／基本設計書とテスト戦略（qa-strategy出力）を上流にテスト仕様書（Md）を作成するときに使う。設計書が一切無くコードのみが手がかりの場合はdev-testを、テスト戦略書自体を作る場合はqa-strategyを使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-test-design`を使ってください。`aidev-qa-test-design` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-test-design` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 ## 目的
 

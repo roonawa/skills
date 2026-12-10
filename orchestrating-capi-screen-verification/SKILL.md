@@ -1,7 +1,11 @@
 ---
 name: orchestrating-capi-screen-verification
-description: 信州大学キャンパス情報システムのリニューアルで、ある画面のcapi-changes（campus-api移行実装）が完了し、その画面の認可検証・新旧比較回帰・エビデンス収集・差異照合を画面単位でまとめて実施したいときに使う。campus-playwrightの着手前ベースライン（画面マニフェスト・Playwrightのspec）が未記録・紛失・移行前ビルド基準のまま古い場合も対象。複数画面をまとめて処理したいときにも使う。
+description: 【旧版。移行先は aidev-qa-screen-verification】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-screen-verification を使う。もとの用途：信州大学キャンパス情報システムのリニューアルで、ある画面のcapi-changes（campus-api移行実装）が完了し、その画面の認可検証・新旧比較回帰・エビデンス収集・差異照合を画面単位でまとめて実施したいときに使う。campus-playwrightの着手前ベースライン（画面マニフェスト・Playwrightのspec）が未記録・紛失・移行前ビルド基準のまま古い場合も対象。複数画面をまとめて処理したいときにも使う。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-screen-verification`を使ってください。`aidev-qa-screen-verification` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-screen-verification` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # orchestrating-capi-screen-verification
 

@@ -1,7 +1,11 @@
 ---
 name: capi-regression-test
-description: 信州大学キャンパス情報システムのリニューアルで、画面をcampus専用API（campus-api/campus-login/campus-syllabus）へ移行する実装（capi-changes相当）が完了し、本番リリース前に現行版（ステージング環境の暫定対策込みコード）との差分照合を行いたいときに使う。画面表示・内部データ（APIレスポンス）・帳票（PDF/CSV）の3点を機械的に照合し、差異を「一致／意図した差分／要確認」に分類する。
+description: 【旧版。移行先は aidev-qa-regression-compare】旧形式の成果物で進めている既存の案件の続きをするとき、またはこの Skill の名前を指定されたときだけ使う。新しい案件では aidev-qa-regression-compare を使う。もとの用途：信州大学キャンパス情報システムのリニューアルで、画面をcampus専用API（campus-api/campus-login/campus-syllabus）へ移行する実装（capi-changes相当）が完了し、本番リリース前に現行版（ステージング環境の暫定対策込みコード）との差分照合を行いたいときに使う。画面表示・内部データ（APIレスポンス）・帳票（PDF/CSV）の3点を機械的に照合し、差異を「一致／意図した差分／要確認」に分類する。
 ---
+
+<!-- retired-qa-skill -->
+> **旧版の Skill です。** 新しい案件では `aidev-qa-regression-compare`を使ってください。`aidev-qa-regression-compare` は aidev の QA 基盤の Skill で、QA リポジトリに `aidev skill add aidev-qa-regression-compare` で入れます。
+> この Skill は、旧形式の成果物で進めている既存の案件の続きのために残しています。旧 Skill と新しい Skill の対応と、案件の移行の手順は、このリポジトリの `ai-development-platform/docs/qa-migration-notes/README.md` にあります。
 
 # capi-regression-test
 
